@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>凤头鹦鹉翻译器 - BirdSay</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crow"></i>
+                    <h1>BirdSay</h1>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>首页</span>
+                    </button>
+                    <button class="nav-btn" data-page="community">
+                        <i class="fas fa-users"></i>
+                        <span>社区</span>
+                    </button>
+                    <button class="nav-btn" data-page="library">
+                        <i class="fas fa-book"></i>
+                        <span>声音库</span>
+                    </button>
+                    <button class="nav-btn" data-page="profile">
+                        <i class="fas fa-user"></i>
+                        <span>我的</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div class="page active" id="home-page">
+                <div class="hero-section">
+                    <h2>🦜 凤头鹦鹉翻译器</h2>
+                    <p>与您的鹦鹉更好地交流</p>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="action-card" id="play-sounds">
+                        <div class="action-icon">
+                            <i class="fas fa-play"></i>
+                        </div>
+                        <h3>播放鸟语</h3>
+                        <p>播放预设的鹦鹉声音</p>
+                    </div>
+                    <div class="action-card" id="record-sound">
+                        <div class="action-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <h3>录制声音</h3>
+                        <p>录制并识别鹦鹉声音</p>
+                    </div>
+                </div>
+
+                <!-- Recent Recognitions -->
+                <div class="recent-section">
+                    <h3>最近识别</h3>
+                    <div class="recognition-list" id="recent-list">
+                        <div class="recognition-item">
+                            <div class="sound-info">
+                                <span class="sound-type">警报叫声</span>
+                                <span class="confidence">85%</span>
+                            </div>
+                            <div class="sound-time">2分钟前</div>
+                        </div>
+                        <div class="recognition-item">
+                            <div class="sound-info">
+                                <span class="sound-type">问候声</span>
+                                <span class="confidence">92%</span>
+                            </div>
+                            <div class="sound-time">15分钟前</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Page -->
+            <div class="page" id="community-page">
+                <div class="community-header">
+                    <h2>🌟 鹦鹉爱好者社区</h2>
+                    <p>共同探索鹦鹉语言的奥秘</p>
+                </div>
+
+                <div class="community-tabs">
+                    <button class="tab-btn active" data-tab="discover">发现</button>
+                    <button class="tab-btn" data-tab="collaborate">协作翻译</button>
+                    <button class="tab-btn" data-tab="leaderboard">排行榜</button>
+                </div>
+
+                <!-- Discover Tab -->
+                <div class="tab-content active" id="discover-tab">
+                    <div class="post-list" id="community-posts">
+                        <div class="post-card">
+                            <div class="post-header">
+                                <div class="user-info">
+                                    <div class="avatar">🦜</div>
+                                    <div class="user-details">
+                                        <span class="username">鹦鹉爱好者</span>
+                                        <span class="post-time">2小时前</span>
+                                    </div>
+                                </div>
+                                <button class="like-btn">
+                                    <i class="far fa-heart"></i>
+                                    <span>23</span>
+                                </button>
+                            </div>
+                            <div class="post-content">
+                                <p>我的凤头鹦鹉今天学会了新的叫声！听起来像是在说"你好"</p>
+                                <div class="audio-player">
+                                    <button class="play-btn"><i class="fas fa-play"></i></button>
+                                    <div class="waveform"></div>
+                                    <span class="duration">0:03</span>
+                                </div>
+                            </div>
+                            <div class="post-tags">
+                                <span class="tag">问候</span>
+                                <span class="tag">学习</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collaborate Tab -->
+                <div class="tab-content" id="collaborate-tab">
+                    <div class="collaborate-section">
+                        <h3>待翻译的声音</h3>
+                        <div class="translation-list" id="untranslated-sounds">
+                            <div class="translation-item">
+                                <div class="audio-info">
+                                    <button class="mini-play-btn"><i class="fas fa-play"></i></button>
+                                    <div class="sound-details">
+                                        <span class="upload-user">用户小明</span>
+                                        <span class="upload-time">1小时前</span>
+                                    </div>
+                                </div>
+                                <div class="translation-actions">
+                                    <input type="text" placeholder="这是什么意思？" class="meaning-input">
+                                    <button class="submit-translation">提交翻译</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Tab -->
+                <div class="tab-content" id="leaderboard-tab">
+                    <div class="leaderboard-section">
+                        <h3>贡献排行榜</h3>
+                        <div class="leaderboard-list">
+                            <div class="leaderboard-item">
+                                <span class="rank">1</span>
+                                <div class="user-info">
+                                    <div class="avatar">🏆</div>
+                                    <span class="username">鹦鹉专家</span>
+                                </div>
+                                <span class="score">1,234 分</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Library Page -->
+            <div class="page" id="library-page">
+                <div class="library-header">
+                    <h2>📚 声音库</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="搜索声音..." id="search-input">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="category-filters">
+                    <button class="filter-btn active" data-category="all">全部</button>
+                    <button class="filter-btn" data-category="greeting">问候</button>
+                    <button class="filter-btn" data-category="food">求食</button>
+                    <button class="filter-btn" data-category="warning">警告</button>
+                    <button class="filter-btn" data-category="play">玩耍</button>
+                </div>
+
+                <div class="sound-grid" id="sound-library">
+                    <div class="sound-card" data-category="greeting">
+                        <div class="sound-icon">👋</div>
+                        <h4>问候叫声</h4>
+                        <p>你好，我在这里</p>
+                        <button class="play-sound-btn" data-sound="greeting">
+                            <i class="fas fa-play"></i> 播放
+                        </button>
+                    </div>
+                    <div class="sound-card" data-category="food">
+                        <div class="sound-icon">🍎</div>
+                        <h4>求食叫声</h4>
+                        <p>我饿了，想要食物</p>
+                        <button class="play-sound-btn" data-sound="food">
+                            <i class="fas fa-play"></i> 播放
+                        </button>
+                    </div>
+                    <div class="sound-card" data-category="warning">
+                        <div class="sound-icon">⚠️</div>
+                        <h4>警报叫声</h4>
+                        <p>有危险，注意</p>
+                        <button class="play-sound-btn" data-sound="warning">
+                            <i class="fas fa-play"></i> 播放
+                        </button>
+                    </div>
+                    <div class="sound-card" data-category="play">
+                        <div class="sound-icon">🎮</div>
+                        <h4>玩耍叫声</h4>
+                        <p>一起玩吧，很开心</p>
+                        <button class="play-sound-btn" data-sound="play">
+                            <i class="fas fa-play"></i> 播放
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page" id="profile-page">
+                <div class="profile-header">
+                    <div class="profile-avatar">🦜</div>
+                    <h2>鹦鹉爱好者</h2>
+                    <p>等级: 初级翻译师</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">贡献</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">89</span>
+                            <span class="stat-label">积分</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">获赞</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-menu">
+                    <button class="menu-item">
+                        <i class="fas fa-history"></i>
+                        <span>识别历史</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="menu-item">
+                        <i class="fas fa-bookmark"></i>
+                        <span>收藏的声音</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="menu-item">
+                        <i class="fas fa-cog"></i>
+                        <span>设置</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Recording Modal -->
+        <div class="modal" id="recording-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🎤 录制鹦鹉声音</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="recording-interface">
+                        <div class="recording-status" id="recording-status">
+                            <div class="pulse-animation"></div>
+                            <p>准备录制</p>
+                        </div>
+                        <div class="waveform-container">
+                            <canvas id="waveform" width="300" height="100"></canvas>
+                        </div>
+                        <div class="recording-controls">
+                            <button class="record-btn" id="start-recording">
+                                <i class="fas fa-microphone"></i>
+                                开始录制
+                            </button>
+                            <button class="stop-btn" id="stop-recording" disabled>
+                                <i class="fas fa-stop"></i>
+                                停止录制
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recognition Result Modal -->
+        <div class="modal" id="recognition-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🔍 识别结果</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="recognition-result">
+                        <div class="result-item">
+                            <span class="label">识别结果:</span>
+                            <span class="result-value" id="recognition-type">问候叫声</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">置信度:</span>
+                            <span class="result-value" id="recognition-confidence">85%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="label">含义:</span>
+                            <span class="result-value" id="recognition-meaning">你好，我在这里</span>
+                        </div>
+                    </div>
+                    <div class="recognition-actions">
+                        <button class="action-btn secondary" id="correct-result">
+                            <i class="fas fa-edit"></i>
+                            纠正结果
+                        </button>
+                        <button class="action-btn primary" id="share-result">
+                            <i class="fas fa-share"></i>
+                            分享到社区
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sound Player Modal -->
+        <div class="modal" id="sound-player-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🔊 鸟语播放器</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="sound-player-content">
+                        <div class="sound-info">
+                            <h4 id="sound-title">问候叫声</h4>
+                            <p id="sound-description">你好，我在这里</p>
+                        </div>
+                        <div class="player-controls">
+                            <button class="player-btn" id="play-pause">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="progress-bar">
+                                <div class="progress"></div>
+                            </div>
+                            <span class="time-display">0:00 / 0:03</span>
+                        </div>
+                        <div class="meaning-edit">
+                            <label>含义解释:</label>
+                            <textarea id="meaning-text" placeholder="输入这个声音的含义...">你好，我在这里</textarea>
+                            <button class="save-meaning-btn">保存</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
